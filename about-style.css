@@ -1,0 +1,88 @@
+:root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --border: #334155;
+    --primary: #3b82f6; 
+    --primary-glow: rgba(59, 130, 246, 0.15);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --header-h: 64px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Outfit', sans-serif; background: var(--bg); color: var(--text-main); display: flex; flex-direction: column; min-height: 100vh; }
+
+/* HEADER */
+.app-header {
+    height: var(--header-h); background: var(--surface); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 1.5rem;
+    position: relative; z-index: 10;
+}
+.header-left { display: flex; align-items: center; }
+.brand { display: flex; align-items: center; gap: 1rem; text-decoration: none; color: inherit; }
+.logo { width: 36px; height: 36px; background: linear-gradient(135deg, var(--primary), #8b5cf6); border-radius: 10px; display: grid; place-items: center; box-shadow: 0 0 15px rgba(59,130,246,0.3); }
+.logo svg { width: 18px; fill: white; }
+.title { margin-right: 2rem; }
+.title h1 { font-size: 1.1rem; font-weight: 700; margin-bottom: 2px; }
+.title p { font-size: 0.75rem; color: var(--text-muted); }
+
+.nav-link { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color 0.2s; }
+.nav-link:hover { color: var(--primary); }
+
+/* ABOUT CONTENT */
+.main-content {
+    flex: 1; display: flex; flex-direction: column; align-items: center; padding: 3.5rem 1.5rem;
+    position: relative; overflow: hidden;
+}
+
+.bg-glow { position: absolute; width: 600px; height: 600px; background: radial-gradient(circle, var(--primary-glow) 0%, rgba(15,23,42,0) 70%); top: -150px; left: 50%; transform: translateX(-50%); pointer-events: none; }
+
+.about-container { width: 100%; max-width: 680px; z-index: 1; }
+
+.section-card {
+    background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border); border-radius: 16px;
+    padding: 2.5rem; margin-bottom: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2), inset 0 1px 1px rgba(255,255,255,0.05);
+}
+
+.section-header { font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--primary); font-weight: 600; margin-bottom: 0.8rem; }
+.sys-title { font-size: 1.6rem; font-weight: 600; margin-bottom: 1rem; line-height: 1.3; }
+
+p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.2rem; }
+p:last-child { margin-bottom: 0; }
+
+.divider { margin: 2rem 0; border-top: 1px solid var(--border); }
+
+.flex-row { display: flex; gap: 3rem; margin: 0.5rem 0 2rem; flex-wrap: wrap; }
+.info-block { display: flex; flex-direction: column; gap: 0.3rem; }
+.info-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 500; }
+.info-value { font-size: 1.05rem; font-weight: 500; color: var(--text-main); }
+
+.contact-links { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 0.5rem; }
+.contact-link {
+    display: inline-flex; align-items: center; gap: 0.8rem; color: var(--text-main); text-decoration: none; font-size: 0.9rem;
+    transition: all 0.2s; padding: 0.8rem 1.2rem; background: rgba(15,23,42,0.5); border-radius: 10px; border: 1px solid var(--border);
+}
+.contact-link:hover { color: var(--primary); border-color: rgba(59,130,246,0.3); background: rgba(59,130,246,0.05); transform: translateY(-1px); }
+.contact-link svg { width: 18px; fill: currentColor; }
+
+.portfolio-btn {
+    display: inline-flex; justify-content: center; align-items: center; gap: 0.5rem;
+    width: 100%; margin-top: 2rem; padding: 1.2rem;
+    background: linear-gradient(135deg, var(--primary), #8b5cf6);
+    color: white; font-weight: 600; text-decoration: none; font-size: 1.05rem;
+    border-radius: 12px; box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+    transition: all 0.3s;
+}
+.portfolio-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px rgba(59, 130, 246, 0.4);
+    filter: brightness(1.1);
+}
+
+@media(max-width: 600px) {
+    .flex-row { flex-direction: column; gap: 1.5rem; }
+    .section-card { padding: 1.5rem; }
+}
+
+.contact-title { margin-top: 1.5rem; }

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Dashboard | TrackingSystem</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="manager-style.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Route Guard
+        if (localStorage.getItem('role') !== 'manager') {
+            window.location.href = 'login.html';
+        }
+    </script>
+    <script src="footer.js"></script>
+    <script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+</head>
+<body>
+
+<header class="app-header">
+    <div class="brand">
+        <div class="logo"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+        <div class="title title-margin">
+            <h1> Manager Page</h1>
+            <p>Real-time Operations</p>
+        </div>
+        <div style="display:flex; align-items:center; gap: 1rem; margin-left: auto;">
+            <a href="about.html" class="sys-info-link">System Info</a>
+            <button onclick="localStorage.clear(); window.location.href='login.html'" class="btn-logout" title="Session Logout">
+                <svg fill="none" width="18" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+            </button>
+        </div>
+    </div>
+    <div class="stats-bar">
+        <div class="stat-badge"><div class="dot green"></div> <strong id="cntOn">0</strong> &nbsp;Online</div>
+        <div class="stat-badge"><div class="dot red"></div> <strong id="cntOff">0</strong> &nbsp;Offline</div>
+        <div class="stat-badge"><div class="dot blue"></div> <strong id="cntTot">0</strong> &nbsp;Total</div>
+    </div>
+</header>
+
+<div class="app-body">
+    <aside class="sidebar">
+        <div class="search-area">
+            <input type="text" id="searchInput" placeholder="Search employee ID..." autocomplete="off">
+        </div>
+        <div class="list-header">Active Roster</div>
+        <div class="emp-list" id="empList">
+            <!-- Items injected by JS -->
+        </div>
+    </aside>
+    <main id="map"></main>
+</div>
+
+<script src="manager-script.js"></script>
+<global-footer></global-footer>
+</body>
+</html>
